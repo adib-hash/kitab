@@ -1,3 +1,9 @@
+## v3.0.9 — 2026-11-26
+
+### Changed
+- **Discover recommendations come from Gemini 4 Argon.** In a blinded bake-off on nine of your real Discover requests, Argon's lists scored 8.0 out of 10 against 5.8 for Gemini 3.8 Flash. It wrote the best list for 6 of the 9 requests, while Flash never did; factual accuracy rose from 5.6 to 8.0. Fewer picks are thrown away for being books you already have or were shown before (7 against 13 of 72), so more of each list reaches you. The trade-off is time: a list takes about 15 seconds instead of 9. Two Gemini 4 Hydrogen settings were also tested: Hydrogen at low thinking scored 7.3, and at medium thinking 7.9 but took 30 seconds.
+- **Gemini spending has a monthly ceiling.** The Google project behind Discover now has a monthly spend cap. If it is ever reached, Discover keeps working and answers with the Claude backup instead.
+
 ## v3.0.8 — 2026-09-27
 
 ### Changed
