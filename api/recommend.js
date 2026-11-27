@@ -6,9 +6,13 @@
 // spending any model credit. Vercel publishes every file in api/ as a public
 // route, so without this check anyone could run prompts on our keys.
 //
-// Primary model:  Gemini 3.8 Flash with light thinking (Google Generative Language API).
-//                  Chosen by the Sep 2026 bake-off (scripts/rec-bakeoff.mjs): better picks
-//                  and fewer invented books than 3.5 Flash, same ~3 s wait, under half the cost.
+// Primary model:  Gemini 4 Argon at low thinking (Google Generative Language API).
+//                  Chosen by the Nov 2026 bake-off on the reviews-and-highlights prompt:
+//                  8.0/10 against 5.8 for Gemini 3.8 Flash in blinded judging, best list on
+//                  6 of 9 real requests, and fewer already-seen picks (7 vs 13 of 72). It
+//                  takes ~15 s against ~9 s and costs ~3x as much (~$0.07 a request from
+//                  Dec 1, 2026). The Google project's monthly spend cap is the budget stop:
+//                  over it Gemini returns 429, and the request falls through to Claude.
 // Fallback model: Claude Opus 5.5 at low effort, used when Gemini errors (e.g. "high
 //                 demand") or returns something unreadable, or when GEMINI_API_KEY is
 //                 unset. In the bake-off it made no invented books and ranked among the
@@ -19,7 +23,7 @@
 // recommendations and returned in the Anthropic Messages shape the client parses:
 //   data.content.find(b => b.type === 'text').text
 
-const GEMINI_MODEL = 'gemini-3.8-flash'
+const GEMINI_MODEL = 'gemini-4-argon'
 const CLAUDE_MODEL = 'claude-opus-5-5'
 // The prompt carries reviews and Kindle highlights (src/lib/recPrompt.js budgets
 // those to about 50,000 characters), plus every library title.
@@ -70,9 +74,8 @@ export default async function handler(req, res) {
   }
 }
 
-// --- Gemini 3.8 Flash (primary) ---
-// Light thinking ('low') adds almost no latency here and cut invented or
-// misattributed books from 6 to 1 in 144 picks versus thinking off.
+// --- Gemini 4 Argon (primary) ---
+// 'low' is the lightest level Argon accepts (it has no 'minimal' or off).
 // Thinking tokens count against maxOutputTokens, hence the 8192 headroom.
 async function callGemini(prompt, apiKey) {
   const body = {
