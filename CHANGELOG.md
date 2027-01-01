@@ -1,3 +1,8 @@
+## v3.1.0 — 2027-01-01
+
+### Added
+- **Kitab Wrapped.** Your year in books as a full-screen story you tap through: your shelf, pages, best month, genres, the places and times your books took you, the author you read most, where your ratings split from Goodreads, and lines from your own reviews and highlights. Pick your book of the year, then share a card with your totals. Everything is worked out live from your library, so a book added late still counts, and a screen is left out when the year doesn't have enough books to support it. Open it from Home in December and January, or any time from Stats by choosing the year. It starts with 2026 and needs ten finished books.
+
 ## v3.0.9 — 2026-11-26
 
 ### Changed
