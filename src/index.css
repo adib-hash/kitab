@@ -148,6 +148,13 @@
   }
 }
 
+/* Wrapped: slides rise in, bars and spines grow from the shelf */
+@keyframes kw-up { from { transform: translateY(14px); opacity: 0; } }
+@keyframes kw-grow { from { transform: scaleY(0.2); } }
+.kw-in { animation: kw-up 0.24s cubic-bezier(0.32, 0.72, 0, 1); }
+.kw-grow { transform-origin: bottom; animation: kw-grow 0.24s cubic-bezier(0.32, 0.72, 0, 1); }
+@media (prefers-reduced-motion: reduce) { .kw-in, .kw-grow { animation: none; } }
+
 /* Scrollbar styling */
 ::-webkit-scrollbar { width: 6px; height: 6px; }
 ::-webkit-scrollbar-track { background: transparent; }

@@ -6,6 +6,7 @@ import { useReadingGoal, useSetReadingGoal } from '../hooks/useTags'
 import { StatCard, ProgressBar, EmptyState } from '../components/ui/index.jsx'
 import { computeStats } from '../lib/utils'
 import { clsx } from 'clsx'
+import { WrappedCard } from '../components/wrapped/WrappedCard'
 import { Link } from 'react-router-dom'
 
 const CHART_COLORS = ['#0F766E','#0D9488','#14B8A6','#2DD4BF','#99F6E4','#047857','#065F46','#6EE7B7']
@@ -124,6 +125,8 @@ export function Stats() {
         />
       ) : (
         <>
+          {selectedYear !== 'all' && <WrappedCard books={books} year={selectedYear} />}
+
           <div className="grid grid-cols-2 gap-4">
             <StatCard label="Books Read" value={stats.totalRead} icon={<BookOpen size={18} />} sub={yearLabel} />
             <StatCard label="Pages Read" value={stats.totalPages.toLocaleString()} icon={<FileText size={18} />} sub={yearLabel} />

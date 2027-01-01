@@ -18,6 +18,8 @@ import { useShallow } from 'zustand/react/shallow'
 import { syncWidgetData } from '../lib/widgetBridge'
 import { rescheduleAllNotifications } from '../lib/notifications'
 import { pickDailyHighlight } from '../lib/dailyHighlight'
+import { wrappedSeason } from '../lib/wrapped'
+import { WrappedCard } from '../components/wrapped/WrappedCard'
 
 // A stable default: `= []` creates a new array on every render while a query
 // is still loading, which re-ran the widget/notification sync effect below on
@@ -138,6 +140,9 @@ export function Dashboard() {
           </button>
         </div>
       </div>
+
+      {/* Wrapped: December and January only; Stats keeps it all year */}
+      <WrappedCard books={books} year={wrappedSeason()} />
 
       {/* Reading goal */}
       {goal && (

@@ -69,6 +69,7 @@ const Rank       = lazy(() => import('./pages/Rank').then(m => ({ default: m.Ran
 const Settings   = lazy(() => import('./pages/Settings').then(m => ({ default: m.Settings })))
 const Discover   = lazy(() => import('./pages/Discover').then(m => ({ default: m.Discover })))
 const Highlights = lazy(() => import('./pages/Highlights').then(m => ({ default: m.Highlights })))
+const Wrapped    = lazy(() => import('./pages/Wrapped').then(m => ({ default: m.Wrapped })))
 import { Modal, Button } from './components/ui/index.jsx'
 import { ReviewModal } from './components/books/ReviewModal'
 import { BookSearchModal } from './components/books/BookSearch'
@@ -328,6 +329,8 @@ export default function App() {
           <Route path="/highlights" element={<ProtectedRoute session={session}><Highlights /></ProtectedRoute>} />
           <Route path="/settings" element={<ProtectedRoute session={session}><Settings /></ProtectedRoute>} />
           <Route path="/discover" element={<ProtectedRoute session={session}><Discover /></ProtectedRoute>} />
+          {/* Full screen: no Layout, so no tab bar or header */}
+          <Route path="/wrapped/:year" element={session ? <Suspense fallback={<RouteFallback />}><Wrapped /></Suspense> : <Navigate to="/login" replace />} />
           <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>
         <ReviewPrompt />
